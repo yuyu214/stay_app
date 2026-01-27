@@ -1,0 +1,47 @@
+<% if @reservation.errors.any? %>
+  <div class="reservation-error">
+    <p>予約できませんでした。</p>
+    <% @reservation.errors.full_messages.each do |message| %>
+      <p><%= message %></p>
+    <% end %>
+  </div>
+<% end %>
+
+<%= form_with model: @reservation,
+              url: confirm_reservations_path,
+              local: true,
+              data: { turbo: false } do |f| %>
+
+  <div>
+    <%= f.label :check_in, "チェックイン日" %><br>
+    <%= f.date_field :check_in %>
+  </div>
+
+  <div>
+    <%= f.label :check_out, "チェックアウト日" %><br>
+    <%= f.date_field :check_out %>
+  </div>
+
+  <div>
+    <%= f.label :people, "人数" %><br>
+    <%= f.number_field :people, min: 1 %>
+  </div>
+
+  <%= f.hidden_field :room_id, value: @room.id %>
+
+  <%= f.submit "予約する" %>
+<% end %>
+
+<%= form_with model: @reservation,
+              url: confirm_reservations_path,
+              method: :post,
+              local: true,
+              data: { turbo: false } do |f| %>
+
+  <%= f.hidden_field :room_id %>
+  <%= f.hidden_field :check_in %>
+  <%= f.hidden_field :check_out %>
+  <%= f.hidden_field :people %>
+
+  <%= f.submit "確認画面に戻る" %>
+<% end %>

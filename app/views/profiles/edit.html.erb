@@ -1,0 +1,38 @@
+
+
+<%= form_with model: current_user,
+              url: profile_path,
+              method: :patch,
+              local: true,
+              scope: :user,
+              html: { multipart: true } do |f| %>
+
+  <div class="field">
+    <%= f.label :name, "名前" %><br>
+    <%= f.text_field :name %>
+  </div>
+
+  <div class="field">
+    <%= f.label :introduction, "自己紹介" %><br>
+    <%= f.text_area :introduction %>
+  </div>
+
+  <div class="field">
+    <%= f.label :avatar, "アイコン画像" %><br>
+
+   <% if current_user&.avatar&.attached? %>
+  <div class="current-avatar">
+    <%= image_tag current_user.avatar, class: "avatar-img" %>
+  </div>
+<% end %>
+
+
+   <%= f.file_field :avatar, direct_upload: false %>
+
+  </div>
+
+  <div class="actions">
+    <%= f.submit "保存する" %>
+  </div>
+
+<% end %>

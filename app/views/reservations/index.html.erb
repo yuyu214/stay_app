@@ -1,0 +1,37 @@
+<h1>予約一覧</h1>
+
+<% @reservations.each do |reservation| %>
+  <div class="reservation-card">
+
+    <!-- 施設画像 -->
+<%= image_tag "room/default-image.png", width: 200 %>
+
+
+
+    <!-- 施設名 -->
+    <h3><%= reservation.room.name %></h3>
+
+    <!-- 紹介文 -->
+    <p><%= reservation.room.description %></p>
+
+    <!-- 宿泊情報 -->
+    <p>
+      <strong>チェックイン:</strong> <%= reservation.check_in %><br>
+      <strong>チェックアウト:</strong> <%= reservation.check_out %><br>
+      <strong>人数:</strong> <%= reservation.people %> 人
+    </p>
+
+    <!-- 合計料金 -->
+    <p>
+      <strong>合計料金:</strong>
+      ¥<%= number_with_delimiter(reservation.total_price) %>
+    </p>
+
+    <!-- 予約確定日時 -->
+    <p class="reserved-at">
+      予約確定日時:
+      <%= l reservation.created_at, format: :short %>
+    </p>
+
+  </div>
+<% end %>

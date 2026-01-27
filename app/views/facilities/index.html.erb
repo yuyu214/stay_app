@@ -1,0 +1,20 @@
+<!-- app/views/facilities/index.html.erb -->
+<h1>施設一覧</h1>
+
+<%= link_to "施設を登録する", new_facility_path %>
+
+<% @facilities.each do |facility| %>
+  <div class="facility-card">
+    <% if facility.image.attached? %>
+      <%= image_tag facility.image, size: "200x150" %>
+    <% end %>
+
+    <h2>
+      <%= link_to facility.name, facility_path(facility) %>
+    </h2>
+
+    <p><%= facility.description %></p>
+    <p>料金：¥<%= facility.price %> / 日</p>
+    <p>作成日：<%= facility.created_at.strftime("%Y/%m/%d") %></p>
+  </div>
+<% end %>

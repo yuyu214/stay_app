@@ -1,0 +1,10 @@
+<h1>施設編集</h1>
+
+<%= form_with model: @room, local: true do |f| %>
+  <div>
+    <%= f.label :image, "施設画像" %><br>
+    <%= f.file_field :image %>
+  </div>
+
+  <%= f.submit "更新する" %>
+<% end %>

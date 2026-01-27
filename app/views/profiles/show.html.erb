@@ -1,0 +1,10 @@
+<h1>プロフィール</h1>
+
+<% if @user.avatar.attached? %>
+  <%= image_tag @user.avatar, class: "avatar-img" %>
+<% end %>
+
+<p>名前: <%= @user.name %></p>
+<p>自己紹介: <%= @user.introduction %></p>
+
+<%= link_to "編集", edit_profile_path %>
